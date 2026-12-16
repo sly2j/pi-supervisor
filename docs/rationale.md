@@ -1,6 +1,6 @@
 # Context Engineering
 
-Supervisor for Pi is designed around a single supervisor agent that accumulates as little context as possible. The supervisor delegates work to lead agents and to quick, cheap specialists, and leads delegate in turn to workers. Each gets a fresh context window. All agents keep much of their state in flat, auditable files. The design is aimed at long-horizon tasks and at projects that span many sessions; its costs are stated at the end. This page gives the reasoning behind this design. The design and this page come from Supervisor for Claude ([upstream page](https://github.com/sly2j/claude-supervisor/blob/main/docs/context-engineering.md)). The implementation is described in [architecture.md](architecture.md).
+Supervisor for Pi is designed around a single supervisor agent that accumulates as little context as possible. The supervisor delegates work to lead agents and to quick, cheap specialists, and leads delegate in turn to workers. Each gets a fresh context window. All agents keep much of their state in flat, auditable files. The design is aimed at long-horizon tasks and at projects that span many sessions; its costs are stated at the end. This page gives the reasoning behind this design. The design and this page come from Supervisor for Claude ([upstream page](https://github.com/sly2j/claude-supervisor/blob/main/docs/rationale.md)). The implementation is described in [architecture.md](architecture.md).
 
 ## The problem
 
