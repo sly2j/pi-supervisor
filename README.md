@@ -112,7 +112,7 @@ flowchart LR
 
 Every agent other than your session runs as a separate `pi` process, started by the package's `dispatch` tool on the model of its tier. It sees only its brief, not your conversation, and returns its last message as the report.
 
-**Why this design.** Long contexts fail in known ways: a bad fact gets repeated, the model leans on its history over its training, extra tools and stale facts crowd out the task. These failures get worse as context accumulates over a long task or a long project history. Supervisor for Pi is built to counter these failures. Context quarantine and offloading are central to the design: the supervisor reads almost nothing, every lead and worker gets a fresh window and returns a capped report, and plans and research live in files. See [docs/context-engineering.md](docs/context-engineering.md) for the design rationale.
+**Why this design.** Long contexts fail in known ways: a bad fact gets repeated, the model leans on its history over its training, extra tools and stale facts crowd out the task. These failures get worse as context accumulates over a long task or a long project history. Supervisor for Pi is built to counter these failures. Context quarantine and offloading are central to the design: the supervisor reads almost nothing, every lead and worker gets a fresh window and returns a capped report, and plans and research live in files. See [docs/rationale.md](docs/rationale.md) for the design rationale.
 
 ## Larger Work
 
@@ -250,7 +250,7 @@ In reading order:
 - [docs/architecture.md](docs/architecture.md): every agent and skill, which tier and tools each has, what the pack does in git, and the memory layout. Read this when you want to know who did what.
 - [docs/deploy.md](docs/deploy.md): the install runbook: the wizard, update, switch models, fix an install. Read this when installing on another machine, switching models, or when something broke; the Quick Start covers the first install.
 - [docs/local-memory.md](docs/local-memory.md): keeping a project's memory outside the repo, shared across worktrees and machines. Read this when the repo cannot hold the store.
-- [docs/context-engineering.md](docs/context-engineering.md): why it is built as one supervisor plus fresh-window agents and files, and what that asks of you. Read this when you wonder why it works this way.
+- [docs/rationale.md](docs/rationale.md): why it is built as one supervisor plus fresh-window agents and files, and what that asks of you. Read this when you wonder why it works this way.
 
 ## Maintaining An Install
 
@@ -304,7 +304,7 @@ extensions/         the extension: dispatch, tiers, persona, setup wizard, docto
 install             installer and uninstaller (POSIX sh)
 package.json        pi package manifest; its version field is the package version
 tests/              install, agent and skill lint, memory script (pytest); extension logic (node --test)
-docs/               workflow-lifecycle.md, architecture.md, context-engineering.md, deploy.md (install runbook), local-memory.md
+docs/               workflow-lifecycle.md, architecture.md, rationale.md, deploy.md (install runbook), local-memory.md
 CLAUDE.md           instructions for agents working in this repo
 .supervisor/        project memory; tasks/ holds open work items, one card per task
 LICENSE             Apache License 2.0

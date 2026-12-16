@@ -118,7 +118,7 @@ The cheapest places to clear, in order:
 
 The `Session state:` line is the signal: it says `safe to /new` or `not safe to /new` with the reason.
 
-`/compact` summarizes the conversation inside the same session; `/new` empties it. A long session degrades before it runs out of room, and a summary carries the old context's momentum forward (see [context engineering](context-engineering.md#the-problem)); at a safe point, prefer `/new` and `/pick-up`. Reserve `/compact` for mid-wave moments where clearing would lose something.
+`/compact` summarizes the conversation inside the same session; `/new` empties it. A long session degrades before it runs out of room, and a summary carries the old context's momentum forward (see [context engineering](rationale.md#the-problem)); at a safe point, prefer `/new` and `/pick-up`. Reserve `/compact` for mid-wave moments where clearing would lose something.
 
 ## Resuming
 

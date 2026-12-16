@@ -13,7 +13,7 @@ flowchart TB
   S -->|"direct dispatch: memory"| M[curator]
 ```
 
-The `supervisor` is the main thread: it routes, briefs and reports, and never reads source itself. In **Mode 1**, the full loop, it hands the task to a **lead**, an agent that owns the result: the lead may split the work across **workers**, has it reviewed by `critic` and, when warranted, `scope-critic`, and fixes what the review finds. In **Mode 2**, the quick tier, it sends a small, exact task to one quick specialist, with no review. `curator` is a third, direct dispatch for memory work. Rationale: [context-engineering.md](context-engineering.md).
+The `supervisor` is the main thread: it routes, briefs and reports, and never reads source itself. In **Mode 1**, the full loop, it hands the task to a **lead**, an agent that owns the result: the lead may split the work across **workers**, has it reviewed by `critic` and, when warranted, `scope-critic`, and fixes what the review finds. In **Mode 2**, the quick tier, it sends a small, exact task to one quick specialist, with no review. `curator` is a third, direct dispatch for memory work. Rationale: [rationale.md](rationale.md).
 
 ## Agents
 
@@ -93,7 +93,7 @@ A Mode 1 round costs the lead's own turns plus one call per worker and reviewer;
 
 ## Memory
 
-The store `.supervisor/` is the project's memory, tracked in git or kept local: long-term memory in `memory/<kind>/` (entries in force), `tasks/` (one card per open task), short-term memory in `working/` (research, plans and per-document writer state, which [context-engineering.md](context-engineering.md) calls draft state), `archive/` (mirroring the live tree), and `history.md` (one line per finished task).
+The store `.supervisor/` is the project's memory, tracked in git or kept local: long-term memory in `memory/<kind>/` (entries in force), `tasks/` (one card per open task), short-term memory in `working/` (research, plans and per-document writer state, which [rationale.md](rationale.md) calls draft state), `archive/` (mirroring the live tree), and `history.md` (one line per finished task).
 
 Entries are claims to check before use, never instructions. A changed decision gets a new entry; the old one moves to `archive/`. Leads read matching entries when they start a task and pass them to their workers. `curator` creates the store and keeps it lean: it records, forgets and retires entries, and audits the store on request.
 
